@@ -6,7 +6,7 @@ class Solution {
         if(h == n && haystack.equals(needle)){
             return 0;
         }
-        for(int i=0; i<h-n+1; i++){
+        for(int i=0; i<=h-n; i++){
             if(haystack.substring(i,i+n).equals(needle)){
                 return i;
             }
@@ -14,3 +14,4 @@ class Solution {
         return index;
     }
 }
+
