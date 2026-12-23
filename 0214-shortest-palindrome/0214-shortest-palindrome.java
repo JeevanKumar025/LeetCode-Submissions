@@ -1,28 +1,21 @@
 class Solution {
-    public String shortestPalindrome(String s) {
-        String rev = new StringBuilder(s).reverse().toString();
-        String str = s + "#" + rev;
-        int n = str.length();
-        int[] lps = new int[n];
-        int len = 0;
-        int i = 1;
-        while (i < n) {
-            if (str.charAt(i) == str.charAt(len)) {
-                len++;
-                lps[i] = len;
-                i++;
-            }
-            else {
-                if (len > 0) {
-                    len = lps[len - 1];
-                }
-                else {
-                    lps[i] = 0;
-                    i++;
-                }
-            }
-        }
-        int longest = lps[n - 1];
-        return rev.substring(0, s.length() - longest) + s;
+  public String shortestPalindrome(String s) {
+    // Reverse the input string 's'
+    final String t = new StringBuilder(s).reverse().toString();
+
+    // Iterate through the reversed string 't'
+    for (int i = 0; i < t.length(); i++) {
+      // Check if the original string 's' starts with the current suffix of 't'
+      // The substring from index 'i' onwards is compared with the start of 's'
+      if (s.startsWith(t.substring(i))) {
+        // If a matching prefix-suffix is found, return the result by adding
+        // the unmatched part of 't' to the front of 's' to form the palindrome
+        return t.substring(0, i) + s;
+      }
     }
+
+    // If no matching prefix-suffix is found, the entire reversed string 't'
+    // is added in front of 's' to form the shortest palindrome
+    return t + s;
+  }
 }
