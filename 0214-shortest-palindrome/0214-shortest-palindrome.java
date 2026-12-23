@@ -1,16 +1,28 @@
 class Solution {
     public String shortestPalindrome(String s) {
-        int i = 0;
-        int n = s.length();
-        for (int j = 0; j < n; j++) {
-            if (s.charAt(i) == s.charAt(n - j - 1)) {
+        String rev = new StringBuilder(s).reverse().toString();
+        String str = s + "#" + rev;
+        int n = str.length();
+        int[] lps = new int[n];
+        int len = 0;
+        int i = 1;
+        while (i < n) {
+            if (str.charAt(i) == str.charAt(len)) {
+                len++;
+                lps[i] = len;
                 i++;
             }
-        } 
-        if (i == n) {
-            return s;
+            else {
+                if (len > 0) {
+                    len = lps[len - 1];
+                }
+                else {
+                    lps[i] = 0;
+                    i++;
+                }
+            }
         }
-        String p = new StringBuilder(s.substring(i, n)).reverse().toString();
-        return p + shortestPalindrome(s.substring(0, i)) + s.substring(i);
+        int longest = lps[n - 1];
+        return rev.substring(0, s.length() - longest) + s;
     }
-    }
+}
