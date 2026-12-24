@@ -1,0 +1,14 @@
+class Solution {
+    public int firstMissingPositive(int[] nums) {
+        Arrays.sort(nums);
+        int target = 1;
+        for(int n : nums){
+            if(target == n){
+                target++;
+            }else if(target < n){
+                return target;
+            }
+        }
+        return target;
+    }
+}
