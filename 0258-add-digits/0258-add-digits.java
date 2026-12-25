@@ -1,6 +1,6 @@
 class Solution {
     public int addDigits(int num) {
-        while(String.valueOf(num).length() > 1){
+        while(num>=10){
             int temp = num;
             int sum = 0;
             while(temp>0){
